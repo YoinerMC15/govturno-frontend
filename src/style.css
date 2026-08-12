@@ -1,0 +1,119 @@
+:root {
+  --color-primary: #1E5F8C;
+  --color-primary-dark: #154F41;
+  --color-neutral-900: #12202B;
+  --color-neutral-500: #5B6B75;
+  --color-bg: #F5F8F7;
+  --color-alert: #C0392B;
+  --space-unit: 8px;
+  --radius-base: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-neutral-900);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--space-unit) * 2);
+  background: white;
+  border-bottom: 1px solid #e2e8e6;
+}
+
+.app-header nav a {
+  margin-left: calc(var(--space-unit) * 2);
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(var(--space-unit) * 3) calc(var(--space-unit) * 2);
+}
+
+section {
+  margin-bottom: calc(var(--space-unit) * 4);
+}
+
+.grid-categorias {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-unit);
+}
+
+button {
+  min-height: 48px; /* Ley de Fitts: objetivo táctil >= 48px */
+  border-radius: var(--radius-base);
+  border: 1px solid #d7e0de;
+  background: white;
+  color: var(--color-neutral-900);
+  font-size: 16px;
+  cursor: pointer;
+  padding: var(--space-unit);
+}
+
+button.activo {
+  border-color: var(--color-primary);
+  background: #eaf2f7;
+  font-weight: 600;
+}
+
+.lista-tramites, .lista-sedes {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-unit);
+}
+
+.lista-tramites button, .lista-sedes button {
+  width: 100%;
+  text-align: left;
+}
+
+.btn-primario {
+  width: 100%;
+  background: var(--color-primary);
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.btn-primario:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.turno-confirmado {
+  background: white;
+  border: 1px solid #d7e0de;
+  border-radius: var(--radius-base);
+  padding: calc(var(--space-unit) * 2);
+}
+
+.toasts {
+  position: fixed;
+  bottom: var(--space-unit);
+  right: var(--space-unit);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-unit);
+}
+
+.toast {
+  padding: var(--space-unit);
+  border-radius: var(--radius-base);
+  color: white;
+}
+
+.toast.success { background: var(--color-primary-dark); }
+.toast.error { background: var(--color-alert); }
